@@ -55,5 +55,16 @@ public class NumberOfDistinctIslands694Testing {
 
         assertEquals(1, distinctIslands.numDistinctIslands(grid));
     }
+
+    @Test
+    public void test()
+    {
+        int[][] grid = {{1 , 1 , 0,  1,  1,},
+                { 1  ,0,  0,  0 , 0},
+                        {0  ,0 , 0,  0,  1},
+                                {1  ,1  ,0,  1,  1}};
+
+        assertEquals(3,distinctIslands.numDistinctIslands(grid));
+    }
 }
 
