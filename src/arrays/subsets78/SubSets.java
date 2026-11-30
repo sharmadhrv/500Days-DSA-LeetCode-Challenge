@@ -37,4 +37,29 @@ public class SubSets {
         return list;
     }
 
+    public List<List<Integer>> subSet(int[] nums)
+    {
+        List<List<Integer>> ans = new ArrayList<>();
+
+        List<Integer> temp = new ArrayList<>();
+
+        backTrack(0,nums,ans,temp);
+
+        return ans;
+    }
+
+    private void backTrack(int index, int[] nums, List<List<Integer>>ans, List<Integer> list)
+    {
+        if(index==nums.length) {
+            ans.add(new ArrayList<>(list));
+            return;
+        }
+
+            list.add(nums[index]);
+            backTrack(index+1,nums,ans,list);
+
+            list.removeLast();
+            backTrack(index+1,nums,ans,list);
+    }
+
 }
