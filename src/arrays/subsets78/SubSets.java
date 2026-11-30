@@ -7,8 +7,8 @@ import java.util.List;
 public class SubSets {
 
     public static void main(String[] args) {
-        int[] nums = {1,2,3};
-        List<List<Integer>> answer = subsets(nums);
+        int[] nums = {1,2,1};
+        List<List<Integer>> answer = subSet(nums);
        for(List<Integer> list : answer)
             System.out.println(list);
     }
@@ -37,29 +37,33 @@ public class SubSets {
         return list;
     }
 
-    public List<List<Integer>> subSet(int[] nums)
+    public static List<List<Integer>> subSet(int[] nums)
     {
         List<List<Integer>> ans = new ArrayList<>();
 
         List<Integer> temp = new ArrayList<>();
 
-        backTrack(0,nums,ans,temp);
-
+        backTrack(0, nums, ans, temp, 0, 2);
         return ans;
     }
 
-    private void backTrack(int index, int[] nums, List<List<Integer>>ans, List<Integer> list)
+    private  static boolean backTrack(int index, int[] nums, List<List<Integer>>ans, List<Integer> list,int sum ,int k)
     {
-        if(index==nums.length) {
+
+        if(sum==k) {
             ans.add(new ArrayList<>(list));
-            return;
+            return true;
         }
+        if(index==nums.length) return false;
 
-            list.add(nums[index]);
-            backTrack(index+1,nums,ans,list);
+        list.add(nums[index]);
+        if(backTrack(index+1,nums,ans,list,sum+nums[index],k))
+            return true;
 
-            list.removeLast();
-            backTrack(index+1,nums,ans,list);
+        list.removeLast();
+        if(backTrack(index+1,nums,ans,list,sum,k))
+            return true;
+        return false;
     }
 
 }
