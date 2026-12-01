@@ -1,4 +1,4 @@
-package strings.anagram;
+package strings.anagram242;
 
 public class Main {
 

@@ -1,4 +1,4 @@
-package strings.anagram;
+package strings.anagram242;
 
 import java.util.*;
 
