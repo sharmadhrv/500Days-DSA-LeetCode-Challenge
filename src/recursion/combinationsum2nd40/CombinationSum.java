@@ -18,26 +18,22 @@ public class CombinationSum {
     }
 
     private void backTrack(int index, int[] candidates,int sum, int target,
-                           List<Integer> list,List<List<Integer>> ans)
-    {
-        if(index == candidates.length)
-        {
-            if(sum == target)
-                ans.add(new ArrayList<>(list));
-            return;
-        }
-
-        if(index>0 && candidates[index] == candidates[index-1] && !list.contains(candidates[index-1]))
-        {
-            backTrack(index + 1, candidates, sum, target, list, ans);
-            return;
-        }
-        else{
-            list.add(candidates[index]);
-            backTrack(index+1, candidates,sum+candidates[index], target, list, ans);
-            list.removeLast();
-        }
-        backTrack(index+1,candidates, sum, target, list, ans);
+                           List<Integer> list,List<List<Integer>> ans) {
+        if (sum == target){
+            ans.add(new ArrayList<>(list));
+        return;
     }
 
+        for(int i = index; i<candidates.length;i++)
+        {
+            if(sum > target) break;
+
+            if(i > index && candidates[i] == candidates[i-1])
+                continue;
+
+            list.add(candidates[i]);
+                backTrack(i+1,candidates,sum+candidates[i],target,list,ans);
+                list.removeLast();
+        }
+    }
 }
