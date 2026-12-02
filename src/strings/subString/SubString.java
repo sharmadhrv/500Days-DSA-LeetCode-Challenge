@@ -50,7 +50,7 @@ public class SubString {
 
         for(int end= start;end<s.length();end++)
         {
-            ans.add(s.substring(start,end));
+            ans.add(s.substring(start,end+1));
         }
         generateSubStringByLoop(start+1,s,ans);
     }
