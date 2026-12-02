@@ -43,4 +43,15 @@ public class SubString {
                 ans.add(s.substring(i,j));
         }
     }
+
+    private static void generateSubStringByLoop(int start, String s, List<String> ans)
+    {
+        if(start ==s.length()) return ;
+
+        for(int end= start;end<s.length();end++)
+        {
+            ans.add(s.substring(start,end));
+        }
+        generateSubStringByLoop(start+1,s,ans);
+    }
 }
