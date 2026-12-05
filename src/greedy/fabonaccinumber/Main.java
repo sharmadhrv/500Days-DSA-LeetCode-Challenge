@@ -10,6 +10,6 @@ public class Main {
         int n = 5;
         List<Integer> dp = new ArrayList<>(Collections.nCopies(n+1,-1));
         System.out.println(faboonacciNumber.fabonacciNumber(n,dp));
-        System.out.println(faboonacciNumber.fabonacciNumber(n));
+        faboonacciNumber.fabonacciNumber(n);
     }
 }
