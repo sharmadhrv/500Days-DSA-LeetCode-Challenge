@@ -1,9 +1,12 @@
 package Stack.infixtopostfix;
 
+import java.util.Stack;
+
 public class InfixToPostFix {
 
     public static void main(String[] args) {
         System.out.println(infixToPostfix("a+b*c^d+9"));
+        System.out.println(infixToPostfix2("2+3*4-(5-4)"));
     }
 
       public static  String infixToPostfix(String s) {
@@ -54,6 +57,40 @@ public class InfixToPostFix {
             case '+', '-' -> 1;
             default -> -1;
         };
+    }
+
+    public static  String infixToPostfix2(String s) {
+        StringBuilder sb = new StringBuilder();
+
+        Stack<Character> stack = new Stack<>();
+        for(char c : s.toCharArray())
+        {
+            if(c>='1' && c<='9')
+            {
+                sb.append(c);
+            }
+            else if(c=='(')
+            {
+                stack.push(c);
+            }
+            else if(c==')')
+            {
+                while(!stack.isEmpty() && stack.peek()!='(')
+                    sb.append(stack.pop());
+                stack.pop();
+            }
+            else{
+                while(!stack.isEmpty() && priority(stack.peek()) > priority(c)
+                || (priority(stack.peek())==priority(c) && c !='^'))
+                {
+                    sb.append(stack.pop());
+                }
+                stack.push(c);
+            }
+        }
+        while(!stack.isEmpty())
+            sb.append(stack.pop());
+        return sb.toString();
     }
 
 }

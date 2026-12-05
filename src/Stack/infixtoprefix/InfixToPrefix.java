@@ -33,7 +33,7 @@ public class InfixToPrefix {
             }
             else {
                 while (!stack.isEmpty() &&
-                        (priority(c) < priority(stack.peek())|| (priority(c)==priority(stack.peek()) && c !='^')))
+                        (priority(c) < priority(stack.peek())|| (priority(c)==priority(stack.peek()) && c =='^')))
                     answer.append(stack.pop());
 
                 stack.push(c);
