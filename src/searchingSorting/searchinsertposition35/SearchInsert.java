@@ -1,4 +1,4 @@
-package arrays.searchinsertposition35;
+package searchingSorting.searchinsertposition35;
 
 public class SearchInsert {
 
