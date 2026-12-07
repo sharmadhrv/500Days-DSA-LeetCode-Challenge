@@ -1,4 +1,4 @@
-package arrays.findmin153;
+package searchingSorting.findmin153;
 
 public class Main {
 

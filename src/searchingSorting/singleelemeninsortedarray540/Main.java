@@ -1,4 +1,4 @@
-package arrays.singleelemeninsortedarray540;
+package searchingSorting.singleelemeninsortedarray540;
 
 public class Main {
 
