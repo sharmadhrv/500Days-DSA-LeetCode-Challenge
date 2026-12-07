@@ -1,4 +1,4 @@
-package binarysearchtree.searchinrotatedsortedarray3rd154;
+package searchingSorting.searchinrotatedsortedarray3rd154;
 
 public class RotatedSortedSearch {
 
