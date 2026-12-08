@@ -20,7 +20,6 @@ public class SearchInMatrix {
             else if(target > matrix[midRow][midCol])
                 start = mid+1;
             else end = mid-1;
-
         }
         return true;
     }
