@@ -21,7 +21,6 @@ public class SearchInMatrix {
                 start = mid+1;
             else end = mid-1;
         }
-
         return true;
 
     }
